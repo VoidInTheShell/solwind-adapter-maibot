@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Mapping
 import base64
 import hashlib
 
-from wechat_onebot_client import MessageEvent, WechatOneBotClient, derive_idempotency_key
+from ._vendor.wechat_onebot_client import MessageEvent, WechatOneBotClient, derive_idempotency_key
 
 from .upstream_text import WechatInboundTextMixin
 

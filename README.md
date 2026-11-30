@@ -23,16 +23,11 @@ poke, forwards/merged messages and local SILK decoding are omitted.
    MaiBot discovers `_manifest.json` and `plugin.py` there. Keep the QQ
    adapter and its configuration intact. When using Docker, the directory must
    exist inside the container, not only on the host.
-2. In **the same Python environment/container that runs MaiBot plugins**, install:
-
-   ```sh
-   uv pip install -r plugins/wechat_adapter/requirements.txt
-   ```
-
-   If uv is unavailable use `python -m pip install -r ...`. The dependency is
-   pinned to `wechat-onebot-client @ git+https://github.com/VoidInTheShell/solwind@82d003ea7bda2d8c1837521800020fb70f04d36c#subdirectory=clients/python`.
-   Git and access to that repository are required. Install again when rebuilding
-   an image; a manifest package version check alone cannot install this Git pin.
+2. Reload the plugin. MaiBot's dependency pipeline installs the ordinary index
+   packages declared in `_manifest.json` (`maibot-plugin-sdk`, `websockets`,
+   `httpx`, all with upper bounds). The shared client is bundled in `_vendor/`;
+   no Git dependency or separate client installation is needed. The same index
+   dependencies are also listed in `requirements.txt` and `pyproject.toml`.
 3. In solwind create/enable a **`wsServer`** endpoint (forward WebSocket), with
    a message/event and action connection, and set its access token. Do not use
    `wsClient`, HTTP, the agent-wechat API or the panel URL. Use the actual

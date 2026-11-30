@@ -1,5 +1,8 @@
 # D2 delivery
 
+Historical report. D4 now bundles the client in `_vendor/`; follow README.md for
+current installation and [D4 verification](../../VERIFICATION.md) for current checks.
+
 Implemented an independent adapter in `plugins/wechat_adapter`, manifest ID
 `solwind.wechat-adapter`, platform `wechat`, SDK gateway `wechat_gateway`.
 No MaiBot core, QQ adapter, live configuration or deployment files changed.
@@ -45,8 +48,8 @@ the fork commits is self-contained. No push or merge was performed.
 Enablement is documented step by step in [README.md](README.md#enable-in-an-existing-deployment):
 
 1. Copy this plugin beside QQ in the deployment's mounted `plugins/` directory.
-2. Install `requirements.txt` into the plugin runner's actual Python environment;
-   the client uses the mandated pinned Git URL, not a copied implementation.
+2. Let MaiBot install the bounded index dependencies from the manifest; the client
+   ships inside the plugin directory.
 3. Configure an enabled solwind **wsServer** endpoint with action/event traffic
    and an access token; copy its actual reachable `ws://` or `wss://` URL/path.
 4. Copy `config.example.toml` to plugin-local `config.toml`, set `plugin.enabled`

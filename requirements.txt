@@ -1,2 +1,3 @@
 maibot-plugin-sdk>=2.19.0,<3
-wechat-onebot-client @ git+https://github.com/VoidInTheShell/solwind@82d003ea7bda2d8c1837521800020fb70f04d36c#subdirectory=clients/python
+websockets>=15.0,<18.0
+httpx>=0.27.0,<1.0.0

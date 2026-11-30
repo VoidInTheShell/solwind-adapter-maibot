@@ -6,7 +6,7 @@ import asyncio
 
 from maibot_sdk import MaiBotPlugin, MessageGateway, Tool
 from maibot_sdk.types import ToolParameterInfo, ToolParamType
-from wechat_onebot_client import WechatOneBotClient
+from ._vendor.wechat_onebot_client import WechatOneBotClient
 
 from .adapter import GATEWAY, WechatAdapter
 from .config import WechatSettings

@@ -12,7 +12,7 @@ import logging
 import httpx
 import pytest
 from websockets.asyncio.server import serve
-from wechat_onebot_client import PlatformMismatchError, SendRetryPolicy, UnsupportedActionError, WechatOneBotClient
+from plugins.wechat_adapter._vendor.wechat_onebot_client import PlatformMismatchError, SendRetryPolicy, UnsupportedActionError, WechatOneBotClient
 
 from plugins.wechat_adapter.adapter import WechatAdapter
 from plugins.wechat_adapter.config import ClientSettings
@@ -235,7 +235,7 @@ async def test_core_operations_do_not_require_capability_advertisement():
     fake = FakeGateway()
     fake.advertise = False
     async with connected(fake) as (adapter, gateway):
-        from wechat_onebot_client import parse_event
+        from plugins.wechat_adapter._vendor.wechat_onebot_client import parse_event
 
         assert await adapter.native("user", 20) == "wxid_friend"
         await adapter.inbound(parse_event(fake.event()))
@@ -263,7 +263,7 @@ async def test_1404_skips_one_segment_and_fails_one_send(caplog):
     fake.disabled = ["get_record", "send_group_msg"]
     fake.unsupported = ["get_record", "send_group_msg"]
     async with connected(fake) as (adapter, gateway):
-        from wechat_onebot_client import parse_event
+        from plugins.wechat_adapter._vendor.wechat_onebot_client import parse_event
 
         event = fake.event()
         event["message"].append({"type": "face", "data": {"id": 1}})
@@ -339,7 +339,7 @@ async def test_plugin_lifecycle_and_host_gateway():
         assert plugin.adapter.account_id == "wxid_me"
         component.disable_component.assert_awaited_with("wechat_recall_message", "TOOL")
         fake.disabled = []
-        from wechat_onebot_client import Capabilities
+        from plugins.wechat_adapter._vendor.wechat_onebot_client import Capabilities
 
         plugin.client._capabilities = Capabilities.from_mapping({"actions": ["delete_msg"]})
         await plugin._sync_tools()
@@ -353,3 +353,11 @@ async def test_plugin_lifecycle_and_host_gateway():
         await plugin.on_unload()
         assert plugin.client is None and plugin.monitor is None
         assert gateway.update_state.call_args.kwargs["ready"] is False
+
+
+def test_plugin_import_without_external_client():
+    """Load a fresh plugin with the public client import explicitly blocked."""
+    import subprocess
+    import sys
+
+    subprocess.run([sys.executable, "-c", 'import importlib\nimport importlib.abc\nimport sys\nclass BlockExternalClient(importlib.abc.MetaPathFinder):\n    def find_spec(self, fullname, path=None, target=None):\n        if fullname == "wechat_onebot_client" or fullname.startswith("wechat_onebot_client."):\n            raise ModuleNotFoundError("External client forbidden in standalone plugin test")\nsys.meta_path.insert(0, BlockExternalClient())\nplugin = importlib.import_module("plugins.wechat_adapter.plugin")\nclient = importlib.import_module("plugins.wechat_adapter._vendor.wechat_onebot_client")\nassert client.WechatOneBotClient.__module__.startswith("plugins.wechat_adapter._vendor.")\nassert "wechat_onebot_client" not in sys.modules\n'], check=True)
