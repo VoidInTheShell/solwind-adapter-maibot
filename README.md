@@ -30,7 +30,7 @@ poke, forwards/merged messages and local SILK decoding are omitted.
    ```
 
    If uv is unavailable use `python -m pip install -r ...`. The dependency is
-   pinned to `wechat-onebot-client @ git+https://github.com/VoidInTheShell/solwind@eeded97b10b6c9cc954a360d191510635c5bfcee#subdirectory=clients/python`.
+   pinned to `wechat-onebot-client @ git+https://github.com/VoidInTheShell/solwind@82d003ea7bda2d8c1837521800020fb70f04d36c#subdirectory=clients/python`.
    Git and access to that repository are required. Install again when rebuilding
    an image; a manifest package version check alone cannot install this Git pin.
 3. In solwind create/enable a **`wsServer`** endpoint (forward WebSocket), with
