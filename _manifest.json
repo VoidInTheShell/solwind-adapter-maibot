@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "id": "solwind.wechat-adapter",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "name": "SolWind WeChat Adapter",
   "description": "Independent WeChat forward WebSocket gateway derived from SnowLuma 1.1.13",
   "author": {

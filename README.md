@@ -23,7 +23,7 @@ poke, forwards/merged messages and local SILK decoding are omitted.
    MaiBot discovers `_manifest.json` and `plugin.py` there. Keep the QQ
    adapter and its configuration intact. When using Docker, the directory must
    exist inside the container, not only on the host.
-2. Reload the plugin. MaiBot's dependency pipeline installs the ordinary index
+2. Restart MaiBot after configuration. MaiBot's dependency pipeline installs the ordinary index
    packages declared in `_manifest.json` (`maibot-plugin-sdk`, `websockets`,
    `httpx`, all with upper bounds). The shared client is bundled in `_vendor/`;
    no Git dependency or separate client installation is needed. The same index
@@ -42,7 +42,20 @@ poke, forwards/merged messages and local SILK decoding are omitted.
    `action_timeout` (10 seconds) bounds action calls, `startup_timeout` (30)
    bounds initial connection, and `voice_format` defaults to `wav` (also
    `mp3`, `ogg`, `amr`). Never commit the live token/config.
-5. Restart/reload the plugin through MaiBot. Its route becomes ready after
+   Minimal `plugins/wechat_adapter/config.toml`:
+
+   ```toml
+   [plugin]
+   enabled = true
+   config_version = "1.0.0"
+   [client]
+   url = "ws://solwind:3001"
+   access_token = "REPLACE_WITH_ENDPOINT_TOKEN"
+   connection_id = "wechat-primary"
+   ```
+
+   `adapter_policy.toml` needs no entry by default. Keep `connection_id` stable.
+5. Restart MaiBot. Its route becomes ready after
    `get_version_info` reports `platform=wechat`, capabilities are discovered,
    and `get_login_info` supplies `wechat.user`. `app_name=SolWind` is recognised;
    compatibility names are allowed. Any other platform is refused. Configure
