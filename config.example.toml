@@ -1,0 +1,11 @@
+[plugin]
+enabled = false
+config_version = "1.0.0"
+
+[client]
+url = "ws://127.0.0.1:3001"
+access_token = ""
+connection_id = "wechat-primary"
+action_timeout = 10
+startup_timeout = 30
+voice_format = "wav"

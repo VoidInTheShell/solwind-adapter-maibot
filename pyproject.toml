@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maibot-wechat-adapter"
+version = "1.0.0"
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"
+dependencies = [
+  "maibot-plugin-sdk>=2.19.0,<3",
+  "wechat-onebot-client @ git+https://github.com/VoidInTheShell/solwind@eeded97b10b6c9cc954a360d191510635c5bfcee#subdirectory=clients/python",
+]
+
+[tool.setuptools]
+packages = []
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "ruff"]
