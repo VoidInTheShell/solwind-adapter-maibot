@@ -1,3 +1,6 @@
+> 本插件源码维护在 [VoidInTheShell/solwind](https://github.com/VoidInTheShell/solwind) 的 `adapters/maibot/wechat_adapter/` 目录。
+> 独立仓库 [solwind-adapter-maibot](https://github.com/VoidInTheShell/solwind-adapter-maibot) 仅在每次正式版发布时自动镜像同步，问题反馈与修改请提交到主仓库。
+
 # SolWind WeChat adapter for MaiBot
 
 Separate adapter plugin (`solwind.wechat-adapter`, gateway `wechat_gateway`,

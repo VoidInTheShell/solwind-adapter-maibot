@@ -1,0 +1,39 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Create GitHub Release
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          name="${repo#solwind-adapter-}"
+          tag_msg=$(git tag -l --format='%(contents)' "$tag")
+          notes="${tag_msg} · source, issues and releases: https://github.com/VoidInTheShell/solwind"
+          if [ "$name" = "hermes" ]; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag \
+              --title "SolWind adapter ${name} ${version}" \
+              --notes "$notes"
+          else
+            zip="solwind-adapter-${name}-${version}.zip"
+            git archive --format=zip --output="$zip" "$tag" -- . ':!.github'
+            gh release create "$GITHUB_REF_NAME" --verify-tag \
+              --title "SolWind adapter ${name} ${version}" \
+              --notes "$notes" \
+              "$zip"
+          fi
