@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "id": "solwind.wechat-adapter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "name": "SolWind WeChat Adapter",
   "description": "Independent WeChat forward WebSocket gateway derived from SnowLuma 1.1.13",
   "author": {
@@ -46,6 +46,9 @@
     ]
   },
   "urls": {
-    "repository": "https://github.com/VoidInTheShell/solwind"
+    "repository": "https://github.com/VoidInTheShell/solwind-adapter-maibot",
+    "homepage": "https://github.com/VoidInTheShell/solwind",
+    "issues": "https://github.com/VoidInTheShell/solwind/issues",
+    "documentation": "https://github.com/VoidInTheShell/solwind/blob/main/adapters/README.md"
   }
 }
